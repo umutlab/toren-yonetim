@@ -1,0 +1,76 @@
+# Tören Yönetim
+
+Okullar ve kurumlar için **internetsiz** tören yönetim sistemi. Teknik görevli laptoptan
+töreni yönetir; projeksiyonda yalnızca tören içeriği görünür; telefondan da kumanda edilebilir.
+
+- **Hazır şablonlar:** 10 Kasım (09:05'te otomatik saygı duruşu), 29 Ekim, 24 Kasım, 23 Nisan,
+  19 Mayıs, 30 Ağustos, 18 Mart, 15 Temmuz, Mezuniyet, Genel Etkinlik, Boş.
+- **Sürükle-bırak:** mp4, mov, mp3, wav, jpg, png… Bırakılan dosyanın ses yüksekliği ölçülür ve
+  otomatik dengelenir (-16 LUFS). Telefon videoları (iPhone HEVC vb.) gerekirse otomatik dönüştürülür.
+- **Projeksiyon:** Sahne ikinci ekranda tam ekran açılır, imleç ve menü görünmez, geçişler yumuşaktır.
+- **Fon müziği:** Konuşmada kısılır, video ve İstiklal Marşı/saygı duruşunda durur.
+- **Telefon kumandası:** QR kodu okutun, PIN girin. Sonraki, Önceki, Siyah, Sessiz, Logo, ses.
+
+## Başlatma
+
+**Paketlenmiş sürüm (okul laptopu):** `TorenYonetim.zip` dosyasını açın ve `Baslat.bat` dosyasına çift tıklayın.
+Kurulum, yönetici hakkı ya da internet gerekmez.
+
+**Geliştirme:** Node.js 20+ gerekir.
+
+```bash
+npm install
+npm run build
+```
+
+```bash
+npm start
+```
+
+Ya da `Baslat.bat`. Geliştirme modunda arayüz anında yenilensin isterseniz `npm run dev` çalıştırıp `http://localhost:5173/panel` adresini açın.
+
+| Adres | Ne için |
+|---|---|
+| `http://localhost:5050/panel` | Laptop kontrol paneli |
+| `http://localhost:5050/sahne` | Projeksiyon çıkışı |
+| `http://<laptop-ip>:5050/kumanda` | Telefon kumandası (PIN ister) |
+
+## Tören sırasında
+
+| Tuş | İşlev |
+|---|---|
+| `Boşluk` | Sonraki öğe |
+| `B` | Siyah ekran (aç/kapa) |
+| `M` | Sesi kes (aç/kapa) |
+| `L` | Logoya dön (aç/kapa) |
+| `Esc` | Durdur |
+
+- **Düzenleme modu:** akışı kurun, dosya bırakın, sıralayın.
+- **Canlı mod:** öğe silme ve tören değiştirme kilitlenir; saatli tetikler yalnız bu modda çalışır.
+  Tetik saati geçmişse otomatik başlamaz, panel size sorar.
+- Sahne penceresinden çıkmak için projeksiyon ekranında `Alt + F4`.
+
+## Sorun giderme
+
+- **Telefon bağlanmıyor:** Telefon ve laptop aynı Wi-Fi'da olmalı. Windows Güvenlik Duvarı izin
+  vermemişse `Telefon-Izni-Ac.bat` dosyasını bir kez sağ tık → *Yönetici olarak çalıştır* ile açın.
+- **Sahnede “Sahneyi hazırlamak için tıklayın” yazıyor:** Sahne Baslat.bat dışında açılmış. Bir kez
+  tıklayın; tarayıcı ses iznini alır.
+- **Ses yok:** Windows ses çıkışının projeksiyon (HDMI) ya da hoparlör olduğunu kontrol edin.
+
+## Paket üretme (internetli makinede)
+
+```bash
+npm run paket
+```
+
+Çıktı `paket/TorenYonetim.zip` dosyasına yazılır. İçinde taşınabilir Node.js, ffmpeg ve derlenmiş uygulama bulunur.
+
+## Testler
+
+```bash
+npm test
+```
+
+
+İstiklal Marşı, siren gibi ses/video dosyaları pakete dahil değildir; kurumun kendi dosyalarını bırakması gerekir.

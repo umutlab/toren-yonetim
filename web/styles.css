@@ -1,0 +1,62 @@
+@import "tailwindcss";
+@import "@fontsource/lexend/400.css";
+@import "@fontsource/lexend/500.css";
+@import "@fontsource/lexend/600.css";
+@import "@fontsource/lexend/700.css";
+@import "@fontsource/source-sans-3/400.css";
+@import "@fontsource/source-sans-3/600.css";
+@import "@fontsource/source-sans-3/700.css";
+
+/* Tasarım tokenları — UI/UX Pro Max "Dark Mode (OLED)" + Lexend / Source Sans 3 */
+@theme {
+  --color-gece: #0F172A;     /* zemin */
+  --color-kursu: #1B2336;    /* panel */
+  --color-perde: #272F42;    /* yükseltilmiş yüzey */
+  --color-cizgi: #475569;    /* kenarlık */
+  --color-isik: #F8FAFC;     /* metin */
+  --color-toz: #94A3B8;      /* ikincil metin */
+  --color-yayin: #22C55E;    /* canlı / oynatılıyor */
+  --color-tehlike: #EF4444;
+  --color-amber: #F59E0B;    /* uyarı / saatli tetik */
+  --color-secili: #3B82F6;
+  --color-al: #E30A17;       /* bayrak kırmızısı — yalnız kimlik vurgusu */
+  --font-baslik: "Lexend", system-ui, sans-serif;
+  --font-govde: "Source Sans 3", system-ui, sans-serif;
+}
+
+:root { color-scheme: dark; }
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  background: var(--color-gece);
+  color: var(--color-isik);
+  font-family: var(--font-govde);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, .baslik { font-family: var(--font-baslik); letter-spacing: -0.01em; }
+.sayac { font-variant-numeric: tabular-nums; }
+
+:focus-visible { outline: 2px solid var(--color-isik); outline-offset: 2px; border-radius: 6px; }
+button, [role="button"], label[for], select { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+
+input[type="range"] { accent-color: var(--color-yayin); }
+
+/* Program monitörü: yayın stüdyosu "tally" çerçevesi */
+.tally { box-shadow: 0 0 0 2px var(--color-cizgi); transition: box-shadow 200ms ease; }
+.tally[data-state="playing"] { box-shadow: 0 0 0 3px var(--color-yayin), 0 0 24px -4px rgb(34 197 94 / 0.45); }
+.tally[data-state="warn"] { box-shadow: 0 0 0 3px var(--color-amber), 0 0 24px -4px rgb(245 158 11 / 0.5); }
+.tally[data-state="override"] { box-shadow: 0 0 0 3px var(--color-tehlike); }
+
+@keyframes nabiz { 50% { opacity: 0.45; } }
+.nabiz { animation: nabiz 1.2s ease-in-out infinite; }
+
+/* Sahne */
+.sahne { cursor: none; background: #000; }
+.katman { transition: opacity 400ms ease; }
+
+@media (prefers-reduced-motion: reduce) {
+  :not(.katman) { transition-duration: 0.01ms !important; animation: none !important; }
+}
