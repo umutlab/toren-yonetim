@@ -3,13 +3,27 @@
 Okullar ve kurumlar için **internetsiz** tören yönetim sistemi. Teknik görevli laptoptan
 töreni yönetir; projeksiyonda yalnızca tören içeriği görünür; telefondan da kumanda edilebilir.
 
+![Laptop kontrol paneli: solda tören akışı, ortada projeksiyon önizlemesi, sağda sıradaki öğe ve Töreni başlat düğmesi](docs/screenshots/panel.png)
+
+<p align="center">
+  <img src="docs/screenshots/kumanda.png" alt="Telefon kumandası: Başlat, Önceki, Durdur, Siyah, Sessiz, Logo ve ses ayarı" width="280">
+  <br><em>Telefon kumandası — QR kodu okutup PIN girerek açılır</em>
+</p>
+
+## Ne işe yarar?
+
+Tören sırasında görevli tek ekrandan her şeyi yönetir: geri sayım, logo, yazı kartları, konuşmacı
+adları, videolar, İstiklal Marşı ve saygı duruşu sırayla akar. Projeksiyonda yalnızca seyircinin
+görmesi gerekenler görünür; menüler, dosyalar ve bildirimler görünmez. İnternet gerekmez,
+okulun yerel Wi-Fi'ı telefon kumandası için yeterlidir.
+
 - **Hazır şablonlar:** 10 Kasım (09:05'te otomatik saygı duruşu), 29 Ekim, 24 Kasım, 23 Nisan,
   19 Mayıs, 30 Ağustos, 18 Mart, 15 Temmuz, Mezuniyet, Genel Etkinlik, Boş.
 - **Sürükle-bırak:** mp4, mov, mp3, wav, jpg, png… Bırakılan dosyanın ses yüksekliği ölçülür ve
   otomatik dengelenir (-16 LUFS). Telefon videoları (iPhone HEVC vb.) gerekirse otomatik dönüştürülür.
 - **Projeksiyon:** Sahne ikinci ekranda tam ekran açılır, imleç ve menü görünmez, geçişler yumuşaktır.
 - **Fon müziği:** Konuşmada kısılır, video ve İstiklal Marşı/saygı duruşunda durur.
-- **Telefon kumandası:** QR kodu okutun, PIN girin. Sonraki, Önceki, Siyah, Sessiz, Logo, ses.
+- **Telefon kumandası:** QR kodu okutun, PIN girin (PIN her açılışta yeniden üretilir, panelde görünür). Sonraki, Önceki, Siyah, Sessiz, Logo, ses.
 
 ## Başlatma
 
