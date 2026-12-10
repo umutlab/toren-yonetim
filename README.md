@@ -25,6 +25,25 @@ okulun yerel Wi-Fi'ı telefon kumandası için yeterlidir.
 - **Fon müziği:** Konuşmada kısılır, video ve İstiklal Marşı/saygı duruşunda durur.
 - **Telefon kumandası:** QR kodu okutun, PIN girin (PIN her açılışta yeniden üretilir, panelde görünür). Sonraki, Önceki, Siyah, Sessiz, Logo, ses.
 
+## Ekran görüntüleri
+
+**Hazır şablonla yeni tören:** milli bayramlar, anma günleri, mezuniyet ve genel etkinlik.
+
+![Yeni tören penceresi: 10 Kasım, 29 Ekim, 24 Kasım, 23 Nisan, 19 Mayıs, 30 Ağustos, 18 Mart, 15 Temmuz, Mezuniyet, Genel Etkinlik ve Boş tören şablonları](docs/screenshots/sablonlar.jpg)
+
+**Akışa öğe ekleme:** yazı kartı, video, ses, görsel, İstiklal Marşı, saygı duruşu, geri sayım, saat,
+logo, kamera, bekleme ve siyah ekran.
+
+![Öğe ekle menüsü](docs/screenshots/oge-ekle.jpg)
+
+**Öğe ayarları:** akıştan bir öğe seçince sağda başlığı, alt yazısı ve geçiş ayarları açılır.
+
+![Konuşmacı yazı kartının ayarları](docs/screenshots/oge-ayarlari.jpg)
+
+**Medya kütüphanesi:** dosya ekleme ve fon müziği listesi.
+
+![Medya kütüphanesi paneli](docs/screenshots/medya.jpg)
+
 ## Başlatma
 
 **Paketlenmiş sürüm (okul laptopu):** `TorenYonetim.zip` dosyasını açın ve `Baslat.bat` dosyasına çift tıklayın.
